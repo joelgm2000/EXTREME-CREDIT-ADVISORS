@@ -1,0 +1,66 @@
+<section class="contact-section d-flex align-items-center py-5">
+  <div class="container py-5">
+    <div class="row align-items-center g-5">
+      
+      <div class="col-lg-5">
+        <h1 class="display-4 fw-bold text-white mb-4">Let's Talk <br> <span class="text-gold">Business.</span></h1>
+        <p class="lead text-grey mb-5">Ready to fix your credit or fund your next project? Fill out the form or reach out directly.</p>
+        
+        <div class="d-flex flex-column gap-4">
+          <div class="d-flex align-items-center gap-3">
+            <div class="icon-box"><i class="bi bi-envelope-fill"></i></div>
+            <div>
+              <small class="text-grey d-block">Email Us</small>
+              <span class="text-white fw-bold">extremecreditconsulting@gmail.com</span>
+            </div>
+          </div>
+          
+          <a href="tel:+15512789032" class="text-decoration-none">
+            <div class="d-flex align-items-center gap-3">
+              <div class="icon-box"><i class="bi bi-telephone-fill"></i></div>
+              <div>
+                <small class="text-grey d-block">Call Us / WhatsApp</small>
+                <span class="text-white fw-bold">+1 (551) 278-9032</span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+      
+      <div class="col-lg-7">
+        <div class="card contact-card p-4 p-md-5 border-0">
+          <form (ngSubmit)="sendToWhatsApp()">
+            <div class="row g-3">
+              
+              <div class="col-md-6">
+                <input type="text" class="form-control custom-input" placeholder="First Name *" 
+                       [(ngModel)]="form.firstName" name="firstName" required>
+              </div>
+              
+              <div class="col-md-6">
+                <input type="text" class="form-control custom-input" placeholder="Last Name *" 
+                       [(ngModel)]="form.lastName" name="lastName" required>
+              </div>
+              
+              <div class="col-12">
+                <input type="email" class="form-control custom-input" placeholder="Email Address *" 
+                       [(ngModel)]="form.email" name="email" required>
+              </div>
+              
+              <div class="col-12">
+                <textarea class="form-control custom-input" rows="4" placeholder="How can we help you? *" 
+                          [(ngModel)]="form.message" name="message" required></textarea>
+              </div>
+              
+              <div class="col-12 mt-4">
+                <button type="submit" class="btn btn-gold w-100 py-3 fw-bold">
+                  <i class="bi bi-whatsapp me-2"></i> Send via WhatsApp
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,65 @@
+.contact-section {
+  min-height: 100vh;
+  background-color: #0B162C;
+  margin-top: 0; /* Asegura que no haya espacio blanco arriba */
+}
+
+.icon-box {
+  width: 50px; height: 50px;
+  background: rgba(255, 193, 7, 0.1);
+  color: #FFC107;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 12px;
+  font-size: 1.5rem;
+}
+
+.contact-card {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(10px);
+  border-radius: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.custom-input {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: white;
+  padding: 15px;
+  border-radius: 10px;
+
+  &:focus {
+    background: rgba(0, 0, 0, 0.4);
+    border-color: #FFC107;
+    box-shadow: 0 0 0 0.25rem rgba(255, 193, 7, 0.25);
+    color: white;
+  }
+  
+  &::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+  }
+}
+
+.text-gold { color: #FFC107 !important; }
+.text-grey { color: #cccccc !important; }
+
+.modal {
+  &.show {
+    display: block !important;
+    opacity: 1;
+  }
+}
+
+.modal-backdrop {
+  &.show {
+    opacity: 0.5;
+  }
+}
+
+.modal-content {
+  background: #1a1f2e;
+  border: 1px solid #2d3748;
+}
+
+.btn-close-white {
+  filter: invert(1);
+}

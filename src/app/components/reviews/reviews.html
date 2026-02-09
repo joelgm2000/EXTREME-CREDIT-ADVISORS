@@ -1,0 +1,46 @@
+<div style="height: 72px;"></div> <section class="reviews-section py-5">
+  <div class="container">
+    
+    <div class="text-center mb-5">
+      <h2 class="display-4 fw-bold text-white">Client <span class="text-gold">Stories</span></h2>
+    </div>
+
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <div class="card p-4 border-0" style="background: rgba(255,255,255,0.05);">
+          <h4 class="text-white mb-4">Write a Review</h4>
+          <form (ngSubmit)="submitReview()">
+            <div class="mb-3"><input class="form-control" placeholder="Name *" [(ngModel)]="newReview.name" name="name" required></div>
+            <div class="mb-3"><input class="form-control" placeholder="Role" [(ngModel)]="newReview.role" name="role"></div>
+            <div class="mb-3">
+              <select class="form-select" [(ngModel)]="newReview.stars" name="stars">
+                <option [value]="5">⭐⭐⭐⭐⭐</option>
+                <option [value]="4">⭐⭐⭐⭐</option>
+              </select>
+            </div>
+            <div class="mb-3"><textarea class="form-control" rows="3" placeholder="Message *" [(ngModel)]="newReview.text" name="text" required></textarea></div>
+            <button class="btn btn-warning w-100 fw-bold">Submit</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="col-lg-8">
+        <div *ngIf="(reviews$ | async) === null" class="text-white">Loading...</div>
+        
+        <div class="row g-4">
+          <div class="col-md-6" *ngFor="let review of reviews$ | async">
+             <div class="p-4 text-white h-100 border border-secondary rounded-3">
+                <div class="text-warning mb-2">
+                  <i class="bi bi-star-fill" *ngFor="let s of review.stars"></i>
+                </div>
+                <p>"{{ review.text }}"</p>
+                <h6 class="fw-bold mb-0">{{ review.name }}</h6>
+                <small class="text-gold">{{ review.role }}</small>
+             </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>

@@ -1,0 +1,86 @@
+.reviews-section {
+  background-color: #0B162C;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  overflow: hidden; 
+  position: relative;
+  padding: 3rem 0; 
+
+  /* CORRECCIÓN: EL DIFUMINADO SOLO APARECE EN PC */
+  &::before, &::after {
+    content: "";
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 150px;
+    z-index: 2;
+    pointer-events: none;
+    
+    /* AQUI ESTA LA MAGIA: Si es celular (menos de 768px), los ocultamos */
+    @media (max-width: 768px) {
+      display: none;
+    }
+  }
+
+  /* Degradado de Azul Oscuro a Transparente */
+  &::before { left: 0; background: linear-gradient(to right, #0B162C, transparent); }
+  &::after { right: 0; background: linear-gradient(to left, #0B162C, transparent); }
+}
+@media only screen and (max-width: 992px) {
+  .reviews-section::before, 
+  .reviews-section::after {
+    display: none !important;
+    opacity: 0 !important;
+    width: 0 !important;
+    content: none !important;
+    background: none !important;
+  }
+}
+/* Tarjeta General */
+.review-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  backdrop-filter: blur(5px);
+}
+
+/* Estilos del Formulario */
+.form-card {
+  background: rgba(11, 22, 44, 0.95); /* Un poco más oscuro para que se lea mejor */
+  border: 1px solid #FFC107 !important; 
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  /* position: sticky; <-- Opcional: quítalo si molesta en pantallas pequeñas */
+  z-index: 3; /* Asegura que esté por encima del difuminado si se solapan */
+}
+
+.custom-input {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: white;
+  
+  &:focus {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: #FFC107;
+    color: white;
+    box-shadow: none;
+  }
+}
+
+/* Animación Marquee */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 2rem;
+  animation: scroll 40s linear infinite;
+  
+  &:hover {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.text-gold { color: #FFC107 !important; }
+.text-grey { color: #cccccc !important; }

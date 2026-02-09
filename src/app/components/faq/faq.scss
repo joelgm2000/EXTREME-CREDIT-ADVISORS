@@ -1,0 +1,148 @@
+@use 'sass:color';
+$dark-blue: #0B162C;
+$gold: #FFC107;
+$grey: #cccccc;
+
+.faq-section {
+  background-color: $dark-blue;
+  position: relative;
+}
+
+/* Títulos y colores generales */
+.text-gold { color: $gold !important; }
+.text-grey { color: $grey !important; }
+.pointer { cursor: pointer; }
+.user-select-none { user-select: none; }
+
+/* --- TARJETA (EFECTO VIDRIO) --- */
+.faq-item {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  
+  /* AQUÍ ESTÁ EL TRUCO: Padding simétrico */
+  padding: 1.25rem 1.5rem; /* 20px arriba/abajo, 24px lados */
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 193, 7, 0.3);
+  }
+
+  &.active {
+    background: rgba(11, 22, 44, 0.8);
+    border-color: $gold;
+    box-shadow: 0 0 15px rgba(255, 193, 7, 0.15);
+
+    .icon-box {
+      background-color: $gold;
+      color: $dark-blue;
+      transform: rotate(180deg);
+    }
+  }
+}
+
+/* --- ENCABEZADO DE LA PREGUNTA --- */
+.question-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center; /* ESTO centra verticalmente */
+  min-height: 32px;    /* Misma altura que el icono para equilibrio */
+}
+
+/* El texto de la pregunta */
+.question-text {
+  margin: 0;
+  line-height: 1.2; /* Evita espacios extra arriba/abajo de la letra */
+  padding-right: 15px; /* Espacio para que no se pegue al icono */
+}
+
+/* --- CAJA DEL ICONO --- */
+.icon-box {
+  min-width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: $gold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  flex-shrink: 0; /* Evita que el icono se aplaste */
+}
+
+/* --- ANIMACIÓN DE APERTURA --- */
+.answer-wrapper {
+  display: grid; 
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.4s ease-out;
+  overflow: hidden;
+
+  &.open {
+    grid-template-rows: 1fr;
+  }
+}
+
+.inner-answer {
+  min-height: 0;
+  opacity: 0;
+
+  transition: opacity 0.5s ease;
+  color: $grey;
+  line-height: 1.6;
+}
+
+.answer-wrapper.open .inner-answer {
+  opacity: 1;
+}
+
+.transition-text {
+  transition: color 0.3s ease;
+}
+
+.cta-box {
+  background: linear-gradient(145deg, rgba(255,255,255,0.05) 0%, rgba(11,22,44,0.8) 100%);
+  border: 1px solid rgba(255, 193, 7, 0.2); /* Borde dorado muy sutil */
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+
+  /* Destello decorativo de fondo */
+  &::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,193,7,0.05) 0%, transparent 70%);
+    pointer-events: none;
+  }
+}
+
+/* BOTÓN QUE BRILLA (Glow Effect) */
+.btn-gold-glow {
+  background-color: $gold;
+  color: $dark-blue;
+  border: none;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(255, 193, 7, 0.3); /* Sombra dorada inicial */
+
+  &:hover {
+    background-color: color.adjust($gold, $lightness: 10%);
+    transform: translateY(-3px); /* Se eleva */
+    box-shadow: 0 10px 25px rgba(255, 193, 7, 0.6); /* Resplandor fuerte */
+    color: $dark-blue;
+  }
+
+  /* Animación del icono de flecha */
+  i {
+    transition: transform 0.3s ease;
+  }
+  &:hover i {
+    transform: translateX(5px); /* La flecha se mueve a la derecha */
+  }
+}

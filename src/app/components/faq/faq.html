@@ -1,0 +1,59 @@
+<section class="faq-section pb-5" style="padding-top: 120px;">
+  <div class="container">
+    
+    <div class="text-center mb-5">
+      <h2 class="display-5 fw-bold text-white">Frequently Asked <span class="text-gold">Questions</span></h2>
+      <p class="text-grey lead">We answer your questions so you can make the best decision.</p>
+    </div>
+
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        
+        <div class="d-flex flex-column gap-3 mb-5">
+          
+          @for (item of faqs; track $index) {
+            <div 
+              class="faq-item" 
+              [class.active]="item.isOpen"
+              (click)="toggle($index)">
+              
+              <div class="question-header user-select-none">
+                <h5 class="question-text fw-bold transition-text" 
+                    [class.text-gold]="item.isOpen" 
+                    [class.text-white]="!item.isOpen">
+                  {{ $index + 1 }}. {{ item.question }}
+                </h5>
+                
+                <div class="icon-box">
+                  <i class="bi" 
+                     [class.bi-dash-lg]="item.isOpen" 
+                     [class.bi-plus-lg]="!item.isOpen"></i>
+                </div>
+              </div>
+
+              <div class="answer-wrapper" [class.open]="item.isOpen">
+                <div class="inner-answer">
+                  {{ item.answer }}
+                </div>
+              </div>
+
+            </div>
+          } 
+        </div>
+
+        <div class="cta-box text-center p-5 mt-4">
+          <h3 class="text-white fw-bold mb-3">Still have questions?</h3>
+          <p class="text-grey mb-4 lead">
+            Don't let uncertainty hold you back. Your financial fresh start is just one click away.
+            <br class="d-none d-md-block"> Let's build the future you deserve.
+          </p>
+         <a routerLink="/contact" class="btn btn-gold-glow px-5 py-3 fw-bold fs-5 rounded-pill">
+            Free Consultation <i class="bi bi-arrow-right ms-2"></i>
+          </a>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>

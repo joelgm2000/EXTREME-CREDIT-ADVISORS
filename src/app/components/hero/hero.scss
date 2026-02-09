@@ -1,0 +1,66 @@
+$gold: #FFC107;
+$dark-blue: #0B162C;
+$grey-text: #cccccc;
+/* EFECTO DE TEXTO CON BRILLO EN MOVIMIENTO */
+
+
+.text-gradient-gold {
+  /* 1. El Degradado (Igual que antes, pero ajustado para el rebote) */
+  background: linear-gradient(
+    120deg,             /* Un ángulo leve se ve más natural */
+    #d4a000 0%,         /* Oro oscuro */
+    #FFC107 35%,        /* Oro base */
+    #fff6d6 50%,        /* EL BRILLO (Centro) */
+    #FFC107 65%,        /* Oro base */
+    #d4a000 100%        /* Oro oscuro */
+  );
+
+  /* 2. Tamaño: 200% es suficiente para mover el brillo de un lado a otro */
+  background-size: 200% auto;
+  
+  /* 3. Recorte al texto */
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+
+  /* 4. La Magia del Rebote:
+     - 8s: Duración lenta.
+     - ease-in-out: Empieza y termina suave (frena en las esquinas).
+     - infinite: Nunca para.
+     - alternate: AQUÍ ESTÁ EL TRUCO (Va y vuelve).
+  */
+  animation: bounce-shine 8s ease-in-out infinite alternate;
+}
+
+/* 5. Definición del movimiento: De Derecha a Izquierda */
+@keyframes bounce-shine {
+  0% {
+    background-position: 100% center; /* Empieza a la DERECHA */
+  }
+  100% {
+    background-position: 0% center;   /* Termina a la IZQUIERDA */
+  }
+}
+.hero-section {
+  height: 100vh; /* Altura completa */
+  padding-top: 80px; /* Espacio para el navbar */
+  background-color: $dark-blue;
+  position: relative;
+}
+.glass-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+}
+
+.score-circle {
+  width: 180px; height: 180px;
+  border-radius: 50%;
+  border: 8px solid rgba(255, 255, 255, 0.05);
+  border-top-color: $gold;
+  border-right-color: $gold;
+}
+
+.float-animation { animation: float 6s ease-in-out infinite; }
+@keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-20px); } 100% { transform: translateY(0px); } }
